@@ -1,0 +1,8 @@
+*.rpm
+*.src.rpm
+*.asc
+repodata/
+BUILD/
+BUILDROOT/
+RPMS/
+SRPMS/

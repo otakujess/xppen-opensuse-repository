@@ -1,0 +1,33 @@
+#!/bin/bash
+set -e
+
+BASE="$HOME/xppen-maintainer"
+
+source "$BASE/config.conf"
+
+echo
+echo "=================================="
+echo " XP-Pen Repository Maintainer"
+echo "=================================="
+echo
+
+for module in \
+download \
+extract \
+build \
+sign \
+repo \
+verify
+do
+    source "$BASE/functions/${module}.sh"
+done
+
+download_driver
+extract_driver
+build_rpm
+sign_rpm
+update_repo
+verify_repo
+
+echo
+echo "Finished successfully."
